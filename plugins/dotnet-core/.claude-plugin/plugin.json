@@ -1,0 +1,8 @@
+{
+  "name": "dotnet-core",
+  "description": "Skills for .NET Core development following Clean Architecture, EF Core performance, and C# best practices",
+  "version": "1.0.0",
+  "author": {
+    "name": "Duyen"
+  }
+}

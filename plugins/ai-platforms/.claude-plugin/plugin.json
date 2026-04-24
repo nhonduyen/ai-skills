@@ -1,0 +1,8 @@
+{
+  "name": "ai-platforms",
+  "description": "Cross-platform AI integration skills covering Claude/Anthropic, OpenAI, Google Gemini, LangChain, Semantic Kernel, and GitHub Copilot — patterns, code generation, and code review",
+  "version": "1.0.0",
+  "author": {
+    "name": "Duyen"
+  }
+}

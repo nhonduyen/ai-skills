@@ -1,0 +1,23 @@
+{
+  "name": "ai-skills-marketplace",
+  "owner": {
+    "name": "Duyen"
+  },
+  "plugins": [
+    {
+      "name": "react-redux",
+      "source": "./plugins/react-redux",
+      "description": "[Marketplace] Skills for React + Redux development following best practices"
+    },
+    {
+      "name": "dotnet-core",
+      "source": "./plugins/dotnet-core",
+      "description": "[Marketplace] Skills for .NET Core following Clean Architecture, EF Core performance, and C# best practices"
+    },
+    {
+      "name": "ai-platforms",
+      "source": "./plugins/ai-platforms",
+      "description": "[Marketplace] Cross-platform AI integration skills: Claude, OpenAI, Gemini, LangChain, Semantic Kernel, GitHub Copilot"
+    }
+  ]
+}
