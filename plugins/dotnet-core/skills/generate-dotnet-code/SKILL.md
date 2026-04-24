@@ -23,6 +23,7 @@ Ask the user which output(s) they need:
 | **EF Core Configuration** | Entity type configuration |
 | **API Controller** | Thin HTTP endpoint |
 | **Full Feature Scaffold** | All of the above for one domain object |
+| **Docker support** | Dockerfile, .dockerignore, docker-compose.yml with SQL Server |
 
 ### Step 2: Gather requirements
 
@@ -64,6 +65,16 @@ Use the matching template and fill in all placeholders with real values. Output:
 
 ### Step 5: Checklist before outputting
 
+**If generating Docker support:**
+- [ ] SDK image uses `mcr.microsoft.com/dotnet/sdk:8.0-alpine` for build stage
+- [ ] Runtime image uses `mcr.microsoft.com/dotnet/aspnet:8.0-alpine` — not full Debian
+- [ ] Project files are copied before source for layer-cache optimisation
+- [ ] App runs as a non-root user (`adduser`/`USER appuser`)
+- [ ] `.dockerignore` excludes `**/bin`, `**/obj`, `.env*`
+- [ ] Secrets passed via environment variables — never baked into image
+- [ ] `.gitattributes` has `* text=auto eol=lf` (prevents CRLF issues in container)
+
+**For all code generation:**
 - [ ] Domain entity has no EF Core / infrastructure dependencies
 - [ ] Command/Query is a plain record or class (no logic)
 - [ ] Handler is in Application layer and depends only on interfaces
@@ -85,6 +96,7 @@ Use the matching template and fill in all placeholders with real values. Output:
 | Repository interface + implementation | [references/templates/repository.md](references/templates/repository.md) |
 | Thin API controller | [references/templates/api-controller.md](references/templates/api-controller.md) |
 | EF Core entity configuration | [references/templates/efcore-configuration.md](references/templates/efcore-configuration.md) |
+| Docker support (Dockerfile + compose + SQL Server) | [references/templates/docker.md](references/templates/docker.md) |
 
 ## File Placement (Clean Architecture)
 

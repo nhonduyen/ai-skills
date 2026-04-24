@@ -21,6 +21,7 @@ Ask the user which output they need (if not already clear):
 | **Async Thunk** | Async operation dispatched from a component or slice |
 | **RTK Query API slice** | Data fetching and caching via RTK Query |
 | **Feature scaffold** | Full feature: component + slice + hook + types |
+| **Docker support** | Dockerfile, nginx.conf, .dockerignore, docker-compose.yml |
 
 ### Step 2: Gather requirements
 
@@ -62,6 +63,14 @@ Use the appropriate template from [references/templates/](references/templates/)
 
 ### Step 5: Checklist before outputting
 
+**If generating Docker support:**
+- [ ] Base images use Alpine (`node:20-alpine`, `nginx:alpine`) — not full Debian
+- [ ] Multi-stage build separates `builder` and `runner` stages
+- [ ] `.dockerignore` excludes `node_modules`, `dist`, `.env*`
+- [ ] nginx.conf includes SPA fallback (`try_files $uri /index.html`)
+- [ ] `.gitattributes` has `* text=auto eol=lf` (prevents CRLF issues in container)
+
+**For all component/code generation:**
 - [ ] Component is a named function export (not default anonymous export)
 - [ ] Props interface is defined and typed
 - [ ] No `any` types used
@@ -83,6 +92,7 @@ Use the appropriate template from [references/templates/](references/templates/)
 | Redux slice with async thunks | [references/templates/redux-slice.md](references/templates/redux-slice.md) |
 | RTK Query API slice | [references/templates/rtk-query-slice.md](references/templates/rtk-query-slice.md) |
 | Full feature scaffold | [references/templates/feature-scaffold.md](references/templates/feature-scaffold.md) |
+| Docker support (Dockerfile + nginx + compose) | [references/templates/docker.md](references/templates/docker.md) |
 
 ## File Placement Convention
 
